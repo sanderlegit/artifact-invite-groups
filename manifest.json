@@ -1,25 +1,48 @@
 {
   "manifest_version": 3,
   "name": "Artifact Invite Groups",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Saved email groups for inviting people to Claude artifacts in one click.",
-  "permissions": ["storage"],
-  "background": { "scripts": ["background.js"] },
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
   "content_scripts": [
     {
-      "matches": ["https://claude.ai/*"],
-      "js": ["groups.js", "content.js"],
-      "css": ["content.css"],
+      "matches": [
+        "https://claude.ai/*"
+      ],
+      "js": [
+        "groups.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
       "run_at": "document_idle"
     }
   ],
-  "options_ui": { "page": "options.html", "open_in_tab": true },
-  "action": { "default_title": "Edit invite groups" },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "Edit invite groups"
+  },
   "browser_specific_settings": {
     "gecko": {
       "id": "artifact-invite-groups@sanderlegit.github.io",
       "strict_min_version": "115.0",
-      "data_collection_permissions": { "required": ["none"] }
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      },
+      "update_url": "https://github.com/sanderlegit/artifact-invite-groups/releases/latest/download/updates.json"
     }
   }
 }
