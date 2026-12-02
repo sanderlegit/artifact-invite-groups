@@ -14,8 +14,11 @@ if ! creds="$("$CLI" show -s -a UserName -a Password "$DB" "$ENTRY")"; then
   echo "Could not read $ENTRY (wrong password, evicted file → run kpfetch, or entry missing)." >&2
   exit 1
 fi
-WEB_EXT_API_KEY="$(sed -n 1p <<<"$creds")"
-WEB_EXT_API_SECRET="$(sed -n 2p <<<"$creds")"
+# Trim whitespace/CR: copying from the AMO page tends to drag along a trailing space or newline.
+trim() { tr -d ' \t\r\n'; }
+WEB_EXT_API_KEY="$(sed -n 1p <<<"$creds" | trim)"
+WEB_EXT_API_SECRET="$(sed -n 2p <<<"$creds" | trim)"
+echo "issuer: $WEB_EXT_API_KEY, secret: ${#WEB_EXT_API_SECRET} chars" >&2
 unset creds
 if [ -z "$WEB_EXT_API_KEY" ] || [ -z "$WEB_EXT_API_SECRET" ]; then
   echo "$ENTRY needs UserName (issuer) and Password (secret) set." >&2
